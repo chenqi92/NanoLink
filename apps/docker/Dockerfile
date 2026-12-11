@@ -9,7 +9,7 @@ COPY apps/server/web/ ./
 RUN npm run build
 
 # Build stage - Go server
-FROM golang:1.27.3-alpine3.24 AS go-builder
+FROM golang:1.27.4-alpine3.24 AS go-builder
 
 ENV GOTOOLCHAIN=local
 
@@ -48,7 +48,7 @@ RUN CGO_ENABLED=1 GOOS=linux go build -mod=readonly \
   -o nanolink-server ./cmd
 
 # Final stage
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache ca-certificates tzdata
 
